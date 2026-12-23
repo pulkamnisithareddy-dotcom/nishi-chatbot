@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  /* Theme colour: Yellow */
+  --color-theme-canvas: #FFF9DB;
+  --color-theme-sidebar: #FFF1B8;
+  --color-theme-bar: #FFE985;
+  --color-theme-border: #E5C64C;
+  --color-theme-hover: #FFE67A;
+
+  /* Bot colour: Pink (Nishi) */
+  --color-nishi-surface: #FFD6E7;
+  --color-nishi-soft: #FFE8F2;
+  --color-nishi-border: #EB8DB6;
+  --color-nishi-accent: #C92A76;
+  --color-nishi-deep: #9B1C5A;
+
+  /* Text colour: Sky Blue */
+  --color-sky-ink: #075985;
+  --color-sky-strong: #0C4A6E;
+  --color-sky-muted: #0369A1;
+  --color-sky-ring: #0EA5E9;
+  --color-sky-code-bg: #E0F2FE;
+
+  /* User questions colour: Orange */
+  --color-user-surface: #FFE5C6;
+  --color-user-border: #F58A29;
+  --color-user-ink: #9A3412;
+  --color-user-accent: #C2410C;
+  --color-user-accent-hover: #A83509;
+
+  /* Fonts */
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-theme-canvas);
+    color: var(--color-sky-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-sky-strong);
+    text-wrap: balance;
+  }
+}
+
+/* Custom subtle scrollbars matching yellow theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 159, 44, 0.38);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 159, 44, 0.62);
+}
+
+@keyframes nishiBlink {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+.streaming-caret {
+  display: inline-block;
+  width: 7px;
+  height: 15px;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background-color: var(--color-nishi-accent);
+  border-radius: 2px;
+  animation: nishiBlink 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaming-caret {
+    animation: none;
+  }
+}

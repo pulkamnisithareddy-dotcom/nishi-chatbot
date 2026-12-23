@@ -1,0 +1,6 @@
+{
+  "name": "Nishi",
+  "description": "An AI chatbot named Nishi powered by Gemini, designed in yellow, pink, sky blue, and orange, with a downloadable HTML, CSS, and Java project bundle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
